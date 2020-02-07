@@ -38,7 +38,7 @@ go build / go install
 ## go build会在当前目录生成hello    
 ## go install则会在GOPATH/bin目录下生成hello  
 ## go get会下载module中用到的远程package  
-参见[hello module](https://github.com/yellia1989/learn-doc.git)
+参见[hello module](https://github.com/yellia1989/learn-doc/tree/master/go/hello)
 
 # 变量初始化顺序
 在一个go文件中， 初始化顺序规则：  
