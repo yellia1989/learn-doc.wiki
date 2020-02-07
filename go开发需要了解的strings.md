@@ -1,4 +1,4 @@
-# go中的字符传相关类型
+# go中的字符串相关类型
 ## strings
 字节流，可以包含任意字符，字符串常量采用utf8编码，下面这个程序可以打印字符串中的内容
 ```
@@ -53,3 +53,5 @@ package strconv 字符串格式化和转换函数
 package unicode  
 package unicode/utf8  
 package unicode/utf16  
+
+# 切片和数组
