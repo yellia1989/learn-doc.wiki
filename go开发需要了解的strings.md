@@ -35,8 +35,9 @@ func main() {
 }
 ```
 [sample](https://github.com/yellia1989/learn-doc/tree/master/go/strings/print)
-## bytes
-同strings,代表字节流
+## []byte
+字节切片
+> https://blog.csdn.net/li_101357/article/details/80240453  
 ## rune
 code point(unicode中的码位),表示一个字符
 ```
