@@ -47,9 +47,9 @@ for index, runeValue := range nihongo {
 字符（一个字符可能由多个字节表示）同rune
 
 ## 相关的标准库
-package strings 操作字节流
-package bytes 操作字节流
-package strconv 字符串格式化和转换函数
-package unicode
-package unicode/utf8
-package unicode/utf16
+package strings 操作字节流  
+package bytes 操作字节流  
+package strconv 字符串格式化和转换函数  
+package unicode  
+package unicode/utf8  
+package unicode/utf16  
