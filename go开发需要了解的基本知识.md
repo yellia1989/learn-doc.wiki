@@ -6,8 +6,8 @@ module代表一个go功能(exe),它由许多个package组成。package中的所�
 ## go mod init
 初始化一个module,生成一个go.mod文件，里面定义了module的module path(导入路径)和go版本号，module path标识了这个module的import path，package的import路径为module path+package name(文件夹名称)
 ### 使用package
-mkdir morestrings
-vim morestrings/reverse.go
+mkdir morestrings  
+vim morestrings/reverse.go  
 ```
 // Package morestrings implements additional functions to manipulate UTF-8
 // encoded strings, beyond what is provided in the standard "strings" package.
@@ -22,7 +22,17 @@ func ReverseRunes(s string) string {
 	return string(r)
 }
 ```
+vim main.go
+package main
+import (
+	"fmt"
 
+	"github.com/user/hello/morestrings"
+)
+
+func main() {
+	fmt.Println(morestrings.ReverseRunes("!oG ,olleH"))
+}
 参见[hello module](https://github.com/yellia1989/learn-doc.git)
 ## go get
 ## go build
