@@ -17,4 +17,4 @@ flag.Parse()
 ```
 # 读取参数
 
-[源代码](https://github.com/yellia1989/learn-doc/go/flag)
+[源代码](https://github.com/yellia1989/learn-doc/tree/master/go/flag)
