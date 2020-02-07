@@ -22,8 +22,8 @@ func ReverseRunes(s string) string {
 	return string(r)
 }
 ```
-vim main.go
-package main
+vim main.go  
+```package main
 import (
 	"fmt"
 
@@ -33,6 +33,7 @@ import (
 func main() {
 	fmt.Println(morestrings.ReverseRunes("!oG ,olleH"))
 }
+```
 参见[hello module](https://github.com/yellia1989/learn-doc.git)
 ## go get
 ## go build
