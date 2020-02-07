@@ -33,5 +33,14 @@ func main() {
 ```
 [sample](https://github.com/yellia1989/learn-doc/tree/master/go/strings/print)
 ## bytes
+同strings,代表字节流
 ## runes
+code point(unicode中的码位)
+```
+const nihongo = "日本語"
+for index, runeValue := range nihongo {
+    fmt.Printf("%#U starts at byte position %d\n", runeValue, index)
+}
+```
 ## characters
+字符（一个字符可能由多个字节表示）
