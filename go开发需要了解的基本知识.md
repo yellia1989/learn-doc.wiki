@@ -34,7 +34,7 @@ func main() {
 	fmt.Println(morestrings.ReverseRunes("!oG ,olleH"))
 }
 ```
+go build会在当前目录生成hello  
+go install则会在GOPATH/bin目录下生成hello
+go get会下载module中用到的远程package
 参见[hello module](https://github.com/yellia1989/learn-doc.git)
-## go get
-## go build
-## go install
