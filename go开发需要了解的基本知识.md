@@ -1,5 +1,5 @@
 # 开发环境搭建
-安装完go程序后，设置GOROOT和GOPATH（通过go env）。这样就可以开始开发了。**注意，以后的开发就在GOPATH目录下进行。**
+安装完go程序后，设置GOROOT和GOPATH（通过go env获取路径）。这样就可以开始开发了。**注意，以后的开发就在GOPATH目录下进行。**
 # go的包管理
 module代表一个go功能(exe),它由许多个package组成。package中的所有文件中定义的变量，函数相互可见。一个项目中一般包含一个module，也可以包含多个。
 ## go mod init
