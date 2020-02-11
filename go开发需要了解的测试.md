@@ -3,8 +3,10 @@ Go自带了测试框架和工具，在testing包中，以便完成单元测试�
 
 # 单元测试  
 测试函数名称格式是：Test[^a-z]，即以Test开头，跟上非小写字母开头的字符串。每个测试函数都接受一个*testing.T类型参数，用于输出信息或中断测试。
-1. func (c *T) Error(args ...interface{})  
+1. func (c *T) Error(args ...interface{})
 2. func (c *T) Errorf(format string, args ...interface{})  
+```
+```
 3. func (c *T) Fail()  
 4. func (c *T) FailNow()
 5. func (c *T) Failed() bool
