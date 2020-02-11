@@ -21,8 +21,8 @@ func main() {
     }
     fmt.Printf("\n")
 
-    fmt.Println("Printf with %x:")
-    fmt.Printf("%x\n", sample)
+    fmt.Println("Printf with %x:") //
+    fmt.Printf("%x\n", sample) //
 
     fmt.Println("Printf with % x:")
     fmt.Printf("% x\n", sample)
