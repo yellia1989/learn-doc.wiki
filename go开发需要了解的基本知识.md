@@ -56,6 +56,27 @@ go build / go install
 6. 一个包被其它多个包引入，如A -> B ->C 和 H -> I -> C , C被其它包引了2次， 但是注意包C只被初始化一次。  
 7. 另一个大原则， 被依赖的总是先被初始化，当然呀。  
 8. main包总是被最后一个初始化，这很好理解，因为它总是依赖别的包。  
+# 变量短声明
+1. 通过 _变量名:= 表达式_ 来声明变量  
+2. 只能使用在函数内部
+3. 重复使用短变量声明时，需要保证短变量声明语句中至少要声明一个新的变量，否则直接使用赋值语句 = 就可以了
+4. 在不同的作用域(if,for,switch)，短变量声明语句会重新声明新的变量
+5. 在不同的作用域中，重复使用短变量声明时，如果变量名相同，会重新声明新的变量。
+```
+package main
+import (
+    "fmt"
+    "os"
+)
+func main() {
+    file, err := os.Open("file.go")
+    if err != nil {
+        file, err := os.Open("file2.go") // file 和 err 在 if 作用域中，是重新声明的两个变量
+        fmt.Println(&file, &err)         // 通过两次输出的 file 和 err 的地址不同可以确认
+    }
+    fmt.Println(&file, &err)
+}
+```
 # 类型转换
 go是强类型语言，不能做像C/C++一样隐式的类型转换。
 > https://www.jianshu.com/p/bd2acab2a8e9
