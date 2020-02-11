@@ -1,4 +1,5 @@
 > https://studygolang.com/articles/16055
+> https://blog.golang.org/constants
 
 tag := 0
 tag的类型是什么？tag是常量吗？
@@ -8,6 +9,12 @@ tag的类型是什么？tag是常量吗？
 
 # 常量的隐式类型转换
 1. 赋值给变量时会隐式转换，发生在编译期，转换不成功会直接报错
+```
+fmt.Printf("%T %v\n", 0, 0) // int 0
+fmt.Printf("%T %v\n", 0.0, 0.0) // float64 0
+fmt.Printf("%T %v\n", 'x', 'x') // int32 120
+fmt.Printf("%T %v\n", 0i, 0i) // complex128 (0+0i)
+```
 
 ## 数字类型
 ## 浮点数精度
