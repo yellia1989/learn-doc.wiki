@@ -35,7 +35,7 @@ func main() {
 }
 ```
 [sample](https://github.com/yellia1989/learn-doc/tree/master/go/strings/print)
-### 几种表示字符串的方式
+> https://golang.org/ref/spec#String_literals
 ## []byte
 字节切片
 > https://blog.csdn.net/li_101357/article/details/80240453  
