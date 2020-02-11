@@ -20,6 +20,3 @@ fmt.Printf("%T %v\n", 0.0, 0.0) // float64 0
 fmt.Printf("%T %v\n", 'x', 'x') // int32 120
 fmt.Printf("%T %v\n", 0i, 0i) // complex128 (0+0i)
 ```
-
-## 数字类型
-## 浮点数精度
