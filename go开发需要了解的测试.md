@@ -7,13 +7,14 @@ Go自带了测试框架和工具，在testing包中，以便完成单元测试�
 ## 测试可用的一般函数
 1. func (c *T) Error(args ...interface{})
 2. func (c *T) Errorf(format string, args ...interface{})  
-```
-```
+Log+Fail
 3. func (c *T) Fail()  
+标识这个test case失败，但是继续往下执行
 4. func (c *T) FailNow()
+标识这个test case失败，不会往下执行，直接执行下一个test case
 6. func (c *T) Fatal(args ...interface{})
 7. func (c *T) Fatalf(format string, args ...interface{})
-
+Log+FailNow
 9. func (c *T) Log(args ...interface{})
 10. func (c *T) Logf(format string, args ...interface{})
 使用go test -v 会打印出来  
@@ -21,5 +22,6 @@ Go自带了测试框架和工具，在testing包中，以便完成单元测试�
 14. func (c *T) Skip(args ...interface{})
 15. func (c *T) SkipNow()
 16. func (c *T) Skipf(format string, args ...interface{})
+跳过当前的test case，进入下一个
 
 # 性能测试
