@@ -25,3 +25,5 @@ Log+FailNow
 跳过当前的test case，进入下一个
 
 # 性能测试
+
+# go test 参数
