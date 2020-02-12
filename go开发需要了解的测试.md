@@ -25,13 +25,13 @@ Log+FailNow
 跳过当前的test case，进入下一个
 
 ## go test 参数
--run 控制执行的测试函数
--v 显示log信息
-更多参数 参考 https://golang.org/cmd/go/#hdr-Testing_flags
+-run 控制执行的测试函数  
+-v 显示log信息  
+更多参数 参考 https://golang.org/cmd/go/#hdr-Testing_flags  
 # 性能测试
 性能测试函数以Benchmark 开头，参数类型是 *testing.B，可与Test函数放在同个文件中。默认情况下，go test不执行Benchmark测试，必须用“-bench <pattern>”指定性能测试函数。  
 
 ## go test 参数
--bench 执行测试函数
--benchtime 设置每个测试函数的测试时间，默认为1s  
-更多参数 参考 https://golang.org/cmd/go/#hdr-Testing_flags
+-bench 执行测试函数  
+-benchtime 设置每个测试函数的测试时间，默认为1s    
+更多参数 参考 https://golang.org/cmd/go/#hdr-Testing_flags  
