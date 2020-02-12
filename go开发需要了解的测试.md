@@ -24,6 +24,9 @@ Log+FailNow
 16. func (c *T) Skipf(format string, args ...interface{})  
 跳过当前的test case，进入下一个
 
-# 性能测试
+## go test 参数
 
-# go test 参数
+# 性能测试
+性能测试函数以Benchmark 开头，参数类型是 *testing.B，可与Test函数放在同个文件中。默认情况下，go test不执行Benchmark测试，必须用“-bench <pattern>”指定性能测试函数。  
+
+## go test 参数
