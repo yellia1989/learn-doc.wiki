@@ -11,7 +11,8 @@
 |Close|use of closed network|use of closed network|read EOF|write: broken pipe|
 
 
-3、netstat统计的这个客户端关闭连接的情况下，netstat统计的socket状态，测试环境是MacOS
+3、netstat统计的在客户端关闭连接的情况下，服务器不同时机调用read和write对socket的状态的影响。
+**MacOS**
 * client主动调用close关闭连接  
   . server端不调用read和write  
 tcp4       0      0  127.0.0.1.8888         127.0.0.1.53264        CLOSE_WAIT   
