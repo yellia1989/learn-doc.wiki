@@ -4,8 +4,22 @@
 * CloseWrite 关闭写
 
 2、连接关闭后对读写的影响
-|关闭|服务器读|服务器写|
-|-|-|-|
-|CloseRead|||
-|CloseWrite|||
-|Close|||
+|客户端关闭|客户端读|客户端写|服务器读|服务器写|
+|-|-|-|-|-|
+|CloseRead|read EOF|正常|正常|正常（只是写到os缓存，客户端收不到）|
+|CloseWrite|正常|use of closed network|read EOF|正常|
+|Close|use of closed network|use of closed network|read EOF|write: broken pipe|
+
+
+3、netstat统计的这个客户端关闭连接的情况下，netstat统计的socket状态，测试环境是MacOS
+* client主动调用close关闭连接  
+  . server端不调用read和write  
+tcp4       0      0  127.0.0.1.8888         127.0.0.1.53264        CLOSE_WAIT   
+tcp4       0      0  127.0.0.1.53264        127.0.0.1.8888         FIN_WAIT_2  
+  . server端先调用了read但没有调用write  
+tcp4       0      0  127.0.0.1.8888         127.0.0.1.53264        CLOSE_WAIT   
+tcp4       0      0  127.0.0.1.53264        127.0.0.1.8888         FIN_WAIT_2  
+  . server端先调用了read再调用了write  
+连接被重置了  
+  . server端先调用了write  
+连接直接被重置了  
