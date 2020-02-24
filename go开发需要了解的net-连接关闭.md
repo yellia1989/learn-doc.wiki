@@ -3,13 +3,7 @@
 * CloseRead 关闭读
 * CloseWrite 关闭写
 
-2、连接关闭后对读写的影响
-|客户端关闭|客户端读|客户端写|服务器读|服务器写|
-|-|-|-|-|-|
-|CloseRead|read EOF|正常|正常|正常（只是写到os缓存，客户端收不到）|
-|CloseWrite|正常|use of closed network|read EOF|正常|
-|Close|use of closed network|use of closed network|read EOF|write: broken pipe|
-
+2、连接关闭后对读写的影响  
 **例子中为了测试客户端和服务器的读写操作使用了sleep，这样可以严格控制读写次序，客户端每次向服务器发送svr hello,服务器每次向客户端发送client hello** [例子代码](https://github.com/yellia1989/learn-doc/tree/master/go/net/close_conn)
 <table>
    <tr>
@@ -92,9 +86,30 @@
       <ol>
         <li>客户端调用CloseWrite后socket状态变为cli->svr FIN_WAIT_2 svr->cli CLOSE_WAIT</li>
         <li>2秒后客户端阻塞在read</li>
-        <li>2秒后客户端写失败use of closed network</li>
+        <li>2秒后客户端写失败write: broken pipe</li>
         <li>10秒后服务器读EOF</li>
         <li>10庙后服务器写成功，客户端也能成功读</li>
+      </ol>  
+      </td>
+   </tr>
+   <tr>
+      <th>服务器关闭写</th>
+      <td>
+      <ol>
+        <li>服务器开启listen</li>
+        <li>客户端connect</li>
+        <li>客户端2秒后开始读写，每2秒读写一次</li>
+        <li>服务器在客户端连接成功后调用CloseWrite</li>
+        <li>服务器10秒后开始读写，每2秒读写一次</li>
+      </ol>
+      </td>
+      <td>
+      <ol>
+        <li>服务器调用CloseWrite后socket状态变为cli->svr CLOSE_WAIT svr->cli FIN_WAIT_2</li>
+        <li>2秒后客户端读EOF</li>
+        <li>2秒后客户端写成功，客户端socket os send buf=0 服务器socket os recv buf != 0</li>
+        <li>10秒后服务器读成功</li>
+        <li>10庙后服务器失败write: broken pipe</li>
       </ol>  
       </td>
    </tr>
