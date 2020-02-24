@@ -10,6 +10,34 @@
 |CloseWrite|正常|use of closed network|read EOF|正常|
 |Close|use of closed network|use of closed network|read EOF|write: broken pipe|
 
+<table>
+   <tr>
+      <th>客户端操作</th>
+      <th>客户端读</th>
+      <th>客户端写</th>
+      <th>服务器先读</th>
+      <th>服务器再写</th>
+      <th>服务器先写</th>
+      <th>服务器再读</th>
+   </tr>
+   <tr>
+      <th rowspan="2">CloseRead</th>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+</table>
 
 3、netstat统计的在客户端关闭连接的情况下，服务器不同时机调用read和write对socket的状态的影响。  
 **MacOS**
@@ -24,46 +52,3 @@ tcp4       0      0  127.0.0.1.53264        127.0.0.1.8888         FIN_WAIT_2
 连接被重置了  
   . server端先调用了write  
 连接直接被重置了  
-
-
-<table>
-   <tr>
-      <th>星期</th>
-      <th>上下午</th>
-      <th>课程</th>
-      <th>是否必须</th>
-   </tr>
-   <tr>
-      <th>星期一</th>
-      <td>上午</td>
-      <td>语文</td>
-      <td></td>
-   </tr>
-   <tr>
-      <th>星期二</th>
-      <td>上午</td>
-      <td>数学</td>
-      <td></td>
-   </tr>
-   <tr>
-      <th rowspan="2">星期三</th>
-      <td rowspan="2">全天</td>
-      <td>自然</td>
-      <td>是</td>
-   </tr>
-   <tr>
-      <td>美术</td>
-      <td>否</td>
-   </tr>
-   <tr>
-    <th rowspan="2">星期四</th>
-      <td>上午</td>
-      <td>计算机</td>
-      <td>是</td>
-   </tr>
-   <tr>
-      <td>上午</td>
-      <td>体育</td>
-      <td>是</td>
-   </tr>
-</table>
