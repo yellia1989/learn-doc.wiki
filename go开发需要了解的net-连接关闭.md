@@ -13,8 +13,10 @@
 <table>
    <tr>
       <th>客户端操作</th>
-      <th>客户端读</th>
-      <th>客户端写</th>
+      <th>客户端先读</th>
+      <th>客户端先写</th>
+      <th>客户端先写</th>
+      <th>客户端再读</th>
       <th>服务器先读</th>
       <th>服务器再写</th>
       <th>服务器先写</th>
@@ -28,8 +30,12 @@
       <td></td>
       <td></td>
       <td></td>
+      <td></td>
+      <td></td>
    </tr>
    <tr>
+      <td></td>
+      <td></td>
       <td></td>
       <td></td>
       <td></td>
@@ -45,8 +51,12 @@
       <td></td>
       <td></td>
       <td></td>
+      <td></td>
+      <td></td>
    </tr>
    <tr>
+      <td></td>
+      <td></td>
       <td></td>
       <td></td>
       <td></td>
@@ -62,8 +72,12 @@
       <td></td>
       <td></td>
       <td></td>
+      <td></td>
+      <td></td>
    </tr>
    <tr>
+      <td></td>
+      <td></td>
       <td></td>
       <td></td>
       <td></td>
