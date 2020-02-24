@@ -26,10 +26,10 @@
       <th rowspan="2">CloseRead</th>
       <td>read EOF</td>
       <td>正常</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <td>正常</td>
+      <td>read EOF</td>
+      <td>正常</td>
+      <td>正常</td>
       <td>正常</td>
       <td>正常</td>
    </tr>
