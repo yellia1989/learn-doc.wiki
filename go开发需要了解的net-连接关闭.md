@@ -14,7 +14,7 @@
    <tr>
       <th>客户端操作</th>
       <th>客户端先读</th>
-      <th>客户端先写</th>
+      <th>客户端再写</th>
       <th>客户端先写</th>
       <th>客户端再读</th>
       <th>服务器先读</th>
@@ -24,24 +24,22 @@
    </tr>
    <tr>
       <th rowspan="2">CloseRead</th>
+      <td>read EOF</td>
+      <td>正常</td>
       <td></td>
       <td></td>
       <td></td>
       <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <td>正常</td>
+      <td>正常</td>
    </tr>
    <tr>
+      <td colspan="2">cli->svr ESTABLISHED svr->cli ESTABLISHED</td>
       <td></td>
       <td></td>
       <td></td>
       <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <td colspan="2">cli->svr ESTABLISHED svr->cli ESTABLISHED</td>
    </tr>
    <tr>
       <th rowspan="2">CloseWrite</th>
