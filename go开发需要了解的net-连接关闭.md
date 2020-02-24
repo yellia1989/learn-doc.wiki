@@ -47,28 +47,34 @@
       </ol>
       </td>
       <td>
-        1. 2秒后客户端read立即返回EOF  
-        2. 2秒后客户端写成功，客户端os socket send buf=0，服务器os socket recv buf!=0  
-        3. 10秒后服务器write返回正常，服务器的os socket send buf=0，客户端的os socket recv buf=0,说明服务器发送数据成功，客户端收到的数据也在确认后被丢弃。  
-        4. 10秒后服务器read正常，也能接收到客户端发送的数据  
-        5. 客户端和服务器的socket状态为ESTABLISHED正常，并没有因为客户端调用了CloseRead而关闭  
+      <ol>
+        <li>2秒后客户端read立即返回EOF</li>
+        <li>2秒后客户端写成功，客户端os socket send buf=0，服务器os socket recv buf!=0</li>
+        <li>10秒后服务器write返回正常，服务器的os socket send buf=0，客户端的os socket recv buf=0,说明服务器发送数据成功，客户端收到的数据也在确认后被丢弃。</li>
+        <li>10秒后服务器read正常，也能接收到客户端发送的数据</li>
+        <li>客户端和服务器的socket状态为ESTABLISHED正常，并没有因为客户端调用了CloseRead而关闭</li>
+      </ol> 
       </td>
    </tr>
    <tr>
       <th>服务器关闭读</th>
       <td>
-        1. 服务器开启listen  
-        2. 客户端connect  
-        3. 服务器在客户端连接成功后调用CloseRead  
-        4. 客户端2秒后开始读写，每2秒读写一次  
-        5. 服务器10秒后开始读写，每2秒读写一次  
+      <ol>
+        <li>服务器开启listen</li>
+        <li>客户端connect</li>
+        <li>服务器在客户端连接成功后调用CloseRead</li>
+        <li>客户端2秒后开始读写，每2秒读写一次</li>
+        <li>服务器10秒后开始读写，每2秒读写一次</li>
+      </ol>
       </td>
       <td>
-        1. 2秒后客户端read阻塞  
-        2. 2秒后客户端write返回正常，客户端的os socket send buf=0，服务器的os socket recv buf=0,说明客户端发送数据成功，服务器收到的数据也在确认后被丢弃。  
-        3. 10秒后服务器read EOF  
-        4. 10秒后服务器write正常，客户端也能正常读取  
-        5. 客户端和服务器的socket状态为ESTABLISHED正常，并没有因为服务端调用了CloseRead而关闭  
+      <ol>
+        <li>2秒后客户端read阻塞</li>  
+        <li>2秒后客户端write返回正常，客户端的os socket send buf=0，服务器的os socket recv buf=0,说明客户端发送数据成功，服务器收到的数据也在确认后被丢弃。</li>
+        <li>10秒后服务器read EOF</li> 
+        <li>10秒后服务器write正常，客户端也能正常读取</li>
+        <li>客户端和服务器的socket状态为ESTABLISHED正常，并没有因为服务端调用了CloseRead而关闭</li>
+      </ol>  
       </td>
    </tr>
 </table>
