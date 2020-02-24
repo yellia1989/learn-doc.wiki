@@ -21,26 +21,30 @@
       <th>正常，服务器和客户端没有关闭读写</th>
       <td>
       <ol>
-        <li>1. 服务器开启listen</li>
-        2. 客户端connect  
-        3. 客户端2秒后开始读写，每2秒读写一次  
-        4. 服务器10秒后开始读写，每2秒读写一次  
+        <li>服务器开启listen</li>
+        <li>客户端connect</li>
+        <li>客户端2秒后开始读写，每2秒读写一次</li>
+        <li>服务器10秒后开始读写，每2秒读写一次</li>
       </ol>
       </td>
       <td>
-        1. 2秒后客户端后读阻塞，写成功，os socket send buf为0  
-        2. 10秒前服务器os socket recv buf有堆积，数量和客户端发送一直，证明客户端发送成功  
-        3. 10秒后服务器开始写，os socket send buf为0，客户端读成功  
+      <ol>
+        <li>2秒后客户端后读阻塞，写成功，os socket send buf为0</li>
+        <li>10秒前服务器os socket recv buf有堆积，数量和客户端发送一直，证明客户端发送成功</li>
+        <li>10秒后服务器开始写，os socket send buf为0，客户端读成功</li>
+      </ol>
       </td>
    </tr>
    <tr>
       <th>客户端关闭读</th>
       <td>
-        1. 服务器开启listen  
-        2. 客户端connect  
-        3. 客户端调用CloseRead  
-        4. 客户端2秒后开始读写，每2秒读写一次  
-        5. 服务器10秒后开始读写，每2秒读写一次  
+      <ol>
+        <li>服务器开启listen</li> 
+        <li>客户端connect</li>
+        <li>客户端调用CloseRead</li>  
+        <li>客户端2秒后开始读写，每2秒读写一次</li>
+        <li>服务器10秒后开始读写，每2秒读写一次</li>
+      </ol>
       </td>
       <td>
         1. 2秒后客户端read立即返回EOF  
