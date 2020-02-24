@@ -29,8 +29,8 @@
       <td>正常</td>
       <td>read EOF</td>
       <td>正常</td>
-      <td>write不报错，但是观察sock的的os write buf没有写入</td>
-      <td>write不报错，但是观察sock的的os write buf没有写入</td>
+      <td>write不报错，sock os send buf没有待发送数据</td>
+      <td>write不报错，sock os send buf没有待发送数据</td>
       <td>正常</td>
    </tr>
    <tr>
