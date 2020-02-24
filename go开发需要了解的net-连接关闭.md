@@ -113,18 +113,4 @@
       </ol>  
       </td>
    </tr>
-</table>
-
-3、netstat统计的在客户端关闭连接的情况下，服务器不同时机调用read和write对socket的状态的影响。  
-**MacOS**
-* client主动调用close关闭连接  
-  . server端不调用read和write  
-tcp4       0      0  127.0.0.1.8888         127.0.0.1.53264        CLOSE_WAIT   
-tcp4       0      0  127.0.0.1.53264        127.0.0.1.8888         FIN_WAIT_2  
-  . server端先调用了read但没有调用write  
-tcp4       0      0  127.0.0.1.8888         127.0.0.1.53264        CLOSE_WAIT   
-tcp4       0      0  127.0.0.1.53264        127.0.0.1.8888         FIN_WAIT_2  
-  . server端先调用了read再调用了write  
-连接被重置了  
-  . server端先调用了write  
-连接直接被重置了  
+</table>  
