@@ -29,16 +29,14 @@
       <td>正常</td>
       <td>read EOF</td>
       <td>正常</td>
-      <td>正常</td>
-      <td>正常</td>
+      <td>write不报错，但是观察sock的的os write buf没有写入</td>
+      <td>write不报错，但是观察sock的的os write buf没有写入</td>
       <td>正常</td>
    </tr>
    <tr>
       <td colspan="2">cli->svr ESTABLISHED svr->cli ESTABLISHED</td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <td colspan="2">cli->svr ESTABLISHED svr->cli ESTABLISHED</td>
+      <td colspan="2">cli->svr ESTABLISHED svr->cli ESTABLISHED</td>
       <td colspan="2">cli->svr ESTABLISHED svr->cli ESTABLISHED</td>
    </tr>
    <tr>
