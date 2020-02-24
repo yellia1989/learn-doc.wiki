@@ -10,76 +10,60 @@
 |CloseWrite|正常|use of closed network|read EOF|正常|
 |Close|use of closed network|use of closed network|read EOF|write: broken pipe|
 
+**例子中为了测试客户端和服务器的读写操作使用了sleep，这样可以严格控制读写次序，客户端每次向服务器发送svr hello,服务器每次向客户端发送client hello** [例子代码](https://github.com/yellia1989/learn-doc/tree/master/go/net/close_conn)
 <table>
    <tr>
-      <th>客户端操作</th>
-      <th>客户端先读</th>
-      <th>客户端再写</th>
-      <th>客户端先写</th>
-      <th>客户端再读</th>
-      <th>服务器先读</th>
-      <th>服务器再写</th>
-      <th>服务器先写</th>
-      <th>服务器再读</th>
+      <th>socket操作</th>
+      <th>具体步骤</th>
+      <th>客户端服务器读写返回值和socket状态</th>
    </tr>
    <tr>
-      <th rowspan="2">CloseRead</th>
-      <td>read EOF</td>
-      <td>正常</td>
-      <td>正常</td>
-      <td>read EOF</td>
-      <td>正常</td>
-      <td>write不报错，sock os send buf没有待发送数据</td>
-      <td>write不报错，sock os send buf没有待发送数据</td>
-      <td>正常</td>
+      <th>正常，服务器和客户端没有关闭读写</th>
+      <td>
+        1. 服务器开启listen
+        2. 客户端connect
+        3. 客户端2秒后开始读写，每2秒读写一次
+        4. 服务器10秒后开始读写，每2秒读写一次
+      </td>
+      <td>
+        1. 2秒后客户端后读阻塞，写成功，os socket send buf为0
+        2. 10秒前服务器os socket recv buf有堆积，数量和客户端发送一直，证明客户端发送成功
+        3. 10秒后服务器开始写，os socket send buf为0，客户端读成功
+      </td>
    </tr>
    <tr>
-      <td colspan="2">cli->svr ESTABLISHED svr->cli ESTABLISHED</td>
-      <td colspan="2">cli->svr ESTABLISHED svr->cli ESTABLISHED</td>
-      <td colspan="2">cli->svr ESTABLISHED svr->cli ESTABLISHED</td>
-      <td colspan="2">cli->svr ESTABLISHED svr->cli ESTABLISHED</td>
+      <th>客户端关闭读</th>
+      <td>
+        1. 服务器开启listen
+        2. 客户端connect
+        3. 客户端调用CloseRead
+        4. 客户端2秒后开始读写，每2秒读写一次
+        5. 服务器10秒后开始读写，每2秒读写一次
+      </td>
+      <td>
+        1. 2秒后客户端read立即返回EOF
+        2. 2秒后客户端写成功，客户端os socket send buf=0，服务器os socket recv buf!=0
+        3. 10秒后服务器write返回正常，服务器的os socket send buf=0，客户端的os socket recv buf=0,说明服务器发送数据成功，客户端收到的数据也在确认后被丢弃。
+        4. 10秒后服务器read正常，也能接收到客户端发送的数据
+        5. 客户端和服务器的socket状态为ESTABLISHED正常，并没有因为客户端调用了CloseRead而关闭
+      </td>
    </tr>
    <tr>
-      <th rowspan="2">CloseWrite</th>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-   </tr>
-   <tr>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-   </tr>
-   <tr>
-      <th rowspan="2">Close</th>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-   </tr>
-   <tr>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
+      <th>服务器关闭读</th>
+      <td>
+        1. 服务器开启listen
+        2. 客户端connect
+        3. 服务器在客户端连接成功后调用CloseRead
+        4. 客户端2秒后开始读写，每2秒读写一次
+        5. 服务器10秒后开始读写，每2秒读写一次
+      </td>
+      <td>
+        1. 2秒后客户端read阻塞
+        2. 2秒后客户端write返回正常，客户端的os socket send buf=0，服务器的os socket recv buf=0,说明客户端发送数据成功，服务器收到的数据也在确认后被丢弃。
+        3. 10秒后服务器read EOF
+        4. 10秒后服务器write正常，客户端也能正常读取
+        5. 客户端和服务器的socket状态为ESTABLISHED正常，并没有因为服务端调用了CloseRead而关闭
+      </td>
    </tr>
 </table>
 
