@@ -37,6 +37,40 @@
       <td></td>
       <td></td>
    </tr>
+   <tr>
+      <th rowspan="2">CloseWrite</th>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <th rowspan="2">Close</th>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
+   <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+   </tr>
 </table>
 
 3、netstat统计的在客户端关闭连接的情况下，服务器不同时机调用read和write对socket的状态的影响。  
