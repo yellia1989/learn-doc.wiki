@@ -77,6 +77,27 @@
       </ol>  
       </td>
    </tr>
+   <tr>
+      <th>客户端关闭写</th>
+      <td>
+      <ol>
+        <li>服务器开启listen</li>
+        <li>客户端connect</li>
+        <li>客户端在客户端连接成功后调用CloseWrite</li>
+        <li>客户端2秒后开始读写，每2秒读写一次</li>
+        <li>服务器10秒后开始读写，每2秒读写一次</li>
+      </ol>
+      </td>
+      <td>
+      <ol>
+        <li>客户端调用CloseWrite后socket状态变为cli->svr FIN_WAIT_2 svr->cli CLOSE_WAIT</li>
+        <li>2秒后客户端阻塞在read</li>
+        <li>2秒后客户端写失败use of closed network</li>
+        <li>10秒后服务器读EOF</li>
+        <li>10庙后服务器写成功，客户端也能成功读</li>
+      </ol>  
+      </td>
+   </tr>
 </table>
 
 3、netstat统计的在客户端关闭连接的情况下，服务器不同时机调用read和write对socket的状态的影响。  
