@@ -1,7 +1,8 @@
 1、连接关闭
+TCPConn提供了3个连接关闭的方法
 * Close 关闭读写
-* CloseRead 关闭读
-* CloseWrite 关闭写
+* CloseRead 关闭读，对应shutdown(RD)，丢弃socket os recv buf, 之后受到的包也在确认后丢弃
+* CloseWrite 关闭写,对应shutdown(WR)，发送完socket os send buf后，走socket关闭逻辑
 
 2、连接关闭后对读写的影响  
 **例子中为了测试客户端和服务器的读写操作使用了sleep，这样可以严格控制读写次序，客户端每次向服务器发送svr hello,服务器每次向客户端发送client hello** [例子代码](https://github.com/yellia1989/learn-doc/tree/master/go/net/close_conn)
