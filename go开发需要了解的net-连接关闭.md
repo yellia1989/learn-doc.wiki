@@ -113,4 +113,26 @@
       </ol>  
       </td>
    </tr>
+   <tr>
+      <th>客户端关闭读写</th>
+      <td>
+      <ol>
+        <li>服务器开启listen</li>
+        <li>客户端connect</li>
+        <li>客户端在客户端连接成功后调用Close</li>
+        <li>客户端2秒后开始读写，每2秒读写一次</li>
+        <li>服务器10秒后开始读写，每2秒读写一次</li>
+      </ol>
+      </td>
+      <td>
+      <ol>
+        <li>客户端调用Close后socket状态变为cli->svr FIN_WAIT_2 svr->cli CLOSE_WAIT</li>
+        <li>2秒后客户端read: use of closed network connection</li>
+        <li>2秒后客户端write: use of closed network connection</li>
+        <li>10秒后服务器read EOF(读先发生)或RST(写先发生)</li>
+        <li>10秒后服务器write成功(因为客户端已经关闭了socket,会导致回复给服务器RST，服务器收到后关闭连接)</li>
+        <li>10秒后服务器write: broken pipe</li>
+      </ol>  
+      </td>
+   </tr>
 </table>  
