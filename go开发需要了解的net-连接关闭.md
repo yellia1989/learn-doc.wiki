@@ -135,4 +135,26 @@
       </ol>  
       </td>
    </tr>
+   <tr>
+      <th>服务器关闭读写</th>
+      <td>
+      <ol>
+        <li>服务器开启listen</li>
+        <li>客户端connect</li>
+        <li>服务器在客户端连接成功后调用Close</li>
+        <li>客户端2秒后开始读写，每2秒读写一次</li>
+        <li>服务器10秒后开始读写，每2秒读写一次</li>
+      </ol>
+      </td>
+      <td>
+      <ol>
+        <li>客户端连接后服务器调用Close后socket状态变为cli->svr CLOSE_WAIT svr->cli FIN_WAIT_2</li>
+        <li>2秒后客户端read EOF(读先发生)或RST(写先发生)</li>
+        <li>2秒后客户端write成功(因为服务器已经关闭了socket,会导致回复给客户端RST，客户端收到后关闭连接)</li>
+        <li>10秒后服务器read EOF(读先发生)或RST(写先发生)</li>
+        <li>10秒后服务器read: use of closed network connection</li>
+        <li>10秒后服务器write: use of closed network connection</li>
+      </ol>  
+      </td>
+   </tr>
 </table>  
