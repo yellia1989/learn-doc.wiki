@@ -27,6 +27,7 @@ Log+FailNow
 ## 关于并行
 * Run方法会开启一个新的携程执行新的测试用例,父携程会在调用Run方法处阻塞等待子携程退出后继续向下执行
 * 如果父携程不希望阻塞，则可以在子携程开头调用Parallel方法，这样父携程会继续执行测试用例到结束但不退出携程，子携程会在父携程测试用例结束后继续执行，父携程会等待子携程结束后再结束。
+[测试例子](https://github.com/yellia1989/learn-doc/blob/master/go/test/run_test.go)
 
 ## go test 参数
 -run 控制执行的测试函数  
