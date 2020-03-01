@@ -24,6 +24,10 @@ Log+FailNow
 16. func (c *T) Skipf(format string, args ...interface{})  
 跳过当前的test case，进入下一个
 
+## 关于并行
+* Run方法会开启一个新的携程执行新的测试用例,父携程会在调用Run方法处阻塞等待子携程退出后继续向下执行
+* 如果父携程不希望阻塞，则可以在子携程开头调用Parallel方法，这样父携程会继续执行测试用例到结束但不退出携程，子携程会在父携程测试用例结束后继续执行，父携程会等待子携程结束后再结束。
+
 ## go test 参数
 -run 控制执行的测试函数  
 -v 显示log信息  
@@ -35,6 +39,3 @@ Log+FailNow
 -bench 执行测试函数  
 -benchtime 设置每个测试函数的测试时间，默认为1s    
 更多参数 参考 https://golang.org/cmd/go/#hdr-Testing_flags
-
-# testing包源码分析
-## 关于并行是如何实现的
