@@ -34,4 +34,7 @@ Log+FailNow
 ## go test 参数
 -bench 执行测试函数  
 -benchtime 设置每个测试函数的测试时间，默认为1s    
-更多参数 参考 https://golang.org/cmd/go/#hdr-Testing_flags  
+更多参数 参考 https://golang.org/cmd/go/#hdr-Testing_flags
+
+# testing包源码分析
+## 关于并行是如何实现的
