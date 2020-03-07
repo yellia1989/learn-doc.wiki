@@ -80,4 +80,5 @@ func main() {
 # 类型转换
 go是强类型语言，不能做像C/C++一样隐式的类型转换。
 > https://www.jianshu.com/p/bd2acab2a8e9
-# gdb调试
+# delve调试
+# break,continue,goto区别
