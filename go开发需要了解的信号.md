@@ -1,1 +1,1 @@
-toto
+> https://golang.org/pkg/os/signal/#example_Notify
