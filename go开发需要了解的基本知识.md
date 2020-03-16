@@ -82,4 +82,4 @@ go是强类型语言，不能做像C/C++一样隐式的类型转换。
 > https://www.jianshu.com/p/bd2acab2a8e9
 # delve调试
 # break,continue,goto区别
->> https://www.kancloud.cn/liupengjie/go/570042
+> https://www.kancloud.cn/liupengjie/go/570042
