@@ -1,11 +1,43 @@
+# 路由的分类
+1. 固定路径 /users/new
+2. 带参数路径 /users/:id
+3. 匹配所有 /users/1/files/*
+
+# 路由组的作用
+相同的路径前缀可以放在一组，配合中间件使用可以定义统一的效果，例如鉴权
 
 # 路由的原理  
 ```
 Router struct {
-        tree   *node
-        routes map[string]*Route
-        echo   *Echo
-    }
+  tree   *node
+  routes map[string]*Route
+  echo   *Echo
+}
+node struct {
+  kind          kind
+  label         byte
+  prefix        string
+  parent        *node
+  children      children
+  ppath         string
+  pnames        []string
+  methodHandler *methodHandler
+}
+kind          uint8
+children      []*node
+methodHandler struct {
+  connect  HandlerFunc
+  delete   HandlerFunc
+  get      HandlerFunc
+  head     HandlerFunc
+  options  HandlerFunc
+  patch    HandlerFunc
+  post     HandlerFunc
+  propfind HandlerFunc
+  put      HandlerFunc
+  trace    HandlerFunc
+  report   HandlerFunc
+}
 ```
 # 中间件的原理  
 
