@@ -6,16 +6,6 @@ Router struct {
         routes map[string]*Route
         echo   *Echo
     }
-    node struct {
-        kind          kind
-        label         byte
-        prefix        string
-        parent        *node
-        children      children
-        ppath         string
-        pnames        []string
-        methodHandler *methodHandler
-    }
 `
 # 中间件的原理  
 
