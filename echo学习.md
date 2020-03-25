@@ -6,7 +6,9 @@
 # 路由组的作用
 相同的路径前缀可以放在一组，配合中间件使用可以定义统一的效果，例如鉴权
 
-# 路由的原理  
+# 路由的原理
+路由的查询算法采用radix tree实现
+![radix tree](https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Patricia_trie.svg/640px-Patricia_trie.svg.png)
 ```
 Router struct {
   tree   *node
