@@ -10,6 +10,8 @@
 路由的查询算法采用[radix tree](https://en.wikipedia.org/wiki/Radix_tree)实现
 
 ![radix tree](https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Patricia_trie.svg/640px-Patricia_trie.svg.png)
+
+这是echo实现采用的数据结构
 ```
 Router struct {
   tree   *node
