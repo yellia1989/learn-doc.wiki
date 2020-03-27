@@ -32,4 +32,4 @@ p, bob, data2, write
 前面这个p要和policy_definition中的p对应
 
 # casbin怎么使用
-系统负责维护请求方(也就是用户), 资源列表（也是权限）。我们通过系统动态的配置请求方对资源的行为，最终生成casbin需要的policy文件就可以了。
+系统负责维护请求方(也就是用户), 资源列表（也是权限）。系统通过调用casbin提供的api来动态的生成policy。
