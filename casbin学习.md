@@ -28,7 +28,7 @@ policy_effect和matchers主要负责得出最终的结论(是否有权限)
 ```
 p, alice, data1, read
 p, bob, data2, write 
-``
+```
 前面这个p要和policy_definition中的p对应
 
 # casbin怎么使用
