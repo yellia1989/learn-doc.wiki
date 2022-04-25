@@ -1,3 +1,4 @@
+转载 https://imageslr.com/2019/11/12/go-underlying-struct-method.html
 当结构体实现一个接口时，可以在方法中设置一个接收者，比如对于以下接口：
 
 ```
